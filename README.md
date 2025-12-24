@@ -18,13 +18,13 @@ import (
     "fmt"
     "time"
 
-    lock "github.com/rushairer/nacos-lock-go"
+    nacoslockgo "github.com/rushairer/nacos-lock-go"
 )
 
 func example() {
-    client := lock.NewLocalLockClient(30000, 24*3600*1000) // default 30s, max 24h
-    svc := lock.NewNacosLockService(client)
-    inst := lock.NewLockInstance("NACOS_LOCK_TYPE", "my-key", 5000, map[string]string{"nacosClientId": "client-1"})
+    client := nacoslockgo.NewLocalLockClient(30000, 24*3600*1000) // default 30s, max 24h
+    svc := nacoslockgo.NewNacosLockService(client)
+    inst := nacoslockgo.NewLockInstance("NACOS_LOCK_TYPE", "my-key", 5000, map[string]string{"nacosClientId": "client-1"})
     ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
     defer cancel()
     ok, err := svc.Lock(ctx, inst)
